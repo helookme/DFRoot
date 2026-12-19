@@ -108,6 +108,15 @@ public class MainActivity extends Activity implements IReporter {
 
         updateRunButton();
 
+        // === auto-run on launch ===
+        btnRun.postDelayed(() -> {
+            if (btnRun.isEnabled()) {
+                btnRun.setEnabled(false);
+                outputView.setText("");
+                mExec.execute(this::runExploit);
+            }
+        }, 800);
+
         btnRun.setOnClickListener(v -> {
             btnRun.setEnabled(false);
             outputView.setText("");
